@@ -1,1 +1,33 @@
+class Program{
+  public static void Main( String []args){
+    int[] numbers = { 12, 7, 18, 5, 20, 9, 11, 14 };
+    int initial = 0;
+    int evencount = initial;
+    int oddcount = initial;
+    int evensum = initial;
+    int oddsum = initial;
+
+    for(int i=0;i< numbers.Length ;i++){
+      if(numbers[i]%2==0){
+        evencount += 1;
+        evensum += numbers[i];
+      }
+      else{
+        oddcount += 1;
+        oddsum += numbers[i];
+
+      }
+
+    }
+    Console.WriteLine("Even count : " + evencount);
+    Console.WriteLine("Odd count : " + oddcount);
+    Console.WriteLine("Even sum : " + evensum);
+    Console.WriteLine("Odd sum : " + oddsum);
+
+
+  }
+
+}
+
+
 
