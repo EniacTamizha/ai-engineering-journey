@@ -1,33 +1,98 @@
-class Program{
+class NumberAnalyzer{
+
+  int [] numbers;
+  public NumberAnalyzer(int [] data){
+    numbers = data;
+  }
   public static void Main( String []args){
-    int[] numbers = { 12, 7, 18, 5, 20, 9, 11, 14 };
-    int initial = 0;
-    int evencount = initial;
-    int oddcount = initial;
-    int evensum = initial;
-    int oddsum = initial;
+  int[] numbers = { -4, -2, 0 , 0,-5};
+  NumberAnalyzer num = new NumberAnalyzer(numbers);
+  // Console.WriteLine("Largest Number is : " +num.FindLargest());
+  // Console.WriteLine("Smallest Number is : " + num.Findsmallest());
+  // (int a, int b) = num.linearsearch(21);
+  // if(b ==0) Console.WriteLine("Target not found.");
+  // else Console.WriteLine("Target "+numbers[a] +" found in position " + a);
+  // num.FindOccurances(67);
+  Console.WriteLine("Seocnd Largest Numbers is : " + num.secondlargest());
+  }
 
-    for(int i=0;i< numbers.Length ;i++){
-      if(numbers[i]%2==0){
-        evencount += 1;
-        evensum += numbers[i];
+  //Second largest
+  public int secondlargest(){
+    int largest = numbers[0];
+    int second = int.MinValue;
+    for(int i=1 ;i<numbers.Length;i++){
+      if(numbers[i]>largest){
+        largest = numbers[i];
       }
-      else{
-        oddcount += 1;
-        oddsum += numbers[i];
-
+    }
+    for(int i=0; i<numbers.Length;i++){
+      if(numbers[i]<largest && numbers[i]>second){
+        second = numbers[i];
       }
 
     }
-    Console.WriteLine("Even count : " + evencount);
-    Console.WriteLine("Odd count : " + oddcount);
-    Console.WriteLine("Even sum : " + evensum);
-    Console.WriteLine("Odd sum : " + oddsum);
+    return second;
+  }
+  //find occurance
+  #region 
+  public void FindOccurances(int target){
+    int occ = 0;
+    for(int i=0;i<numbers.Length;i++){
+      if(numbers[i]==target){
+        Console.WriteLine("Target "+ target + " found in index "+i);
+        occ += 1;
+      }
+    }
+    Console.WriteLine("Total Occurance "+occ);
+  }
+  #endregion
+  //Linear search 
+  #region
+  public (int index, int find)  linearsearch(int target){
+    int find = 0;
+    int index = 0;
+    for(int i=0;i<numbers.Length;i++){
+      if(numbers[i]==target){
+        find =1;
+        index = i;
+        break;
+      }
+    }
+    return(index,find);
+  }
+  #endregion
+  //Largest number
+  #region 
+  public int  FindLargest()
+  {
+    int Largest = numbers[0];
+    for(int i=1;i<numbers.Length;i++){
+      if(numbers[i]>Largest){
+        Largest = numbers[i];
+      }
 
+    }
+    return Largest;
+  }
+  #endregion
+  //Smallest Number
+  #region 
+    public int  Findsmallest()
+  {
+     int Smallest = numbers[0];
+    for(int i=1;i<numbers.Length;i++){
+      if(numbers[i]<Smallest){
+        Smallest = numbers[i];
+      }
+
+    }
+    return Smallest;
+  }
+  #endregion
 
   }
 
-}
+
 
 
 
